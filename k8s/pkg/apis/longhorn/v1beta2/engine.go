@@ -143,6 +143,8 @@ type EngineSpec struct {
 	// +kubebuilder:validation:Type=string
 	// +optional
 	SnapshotMaxSize int64 `json:"snapshotMaxSize,string"`
+
+	FrontendOptions *FrontendOptions `json:"frontendOptions,omitempty"`
 }
 
 // EngineStatus defines the observed state of the Longhorn engine

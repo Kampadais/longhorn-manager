@@ -221,6 +221,18 @@ type WorkloadStatus struct {
 	WorkloadType string `json:"workloadType"`
 }
 
+type UblkSrvOptions struct {
+	// +optional
+	QueueDepth int `json:"queueDepth"`
+	// +optional
+	Queues int `json:"queues"`
+}
+
+type FrontendOptions struct {
+	// +optional
+	UblkSrvOptions *UblkSrvOptions `json:"ublkSrvOptions"`
+}
+
 // VolumeSpec defines the desired state of the Longhorn volume
 type VolumeSpec struct {
 	// +kubebuilder:validation:Type=string
@@ -285,6 +297,11 @@ type VolumeSpec struct {
 	// +kubebuilder:validation:Enum=none;lz4;gzip
 	// +optional
 	BackupCompressionMethod BackupCompressionMethod `json:"backupCompressionMethod"`
+	// BackupBlockSize indicate the block size to create backups. The block size is immutable.
+	// +kubebuilder:validation:Type=string
+	// +kubebuilder:validation:Enum="2097152";"16777216"
+	// +optional
+	BackupBlockSize int64 `json:"backupBlockSize,string"`
 	// +kubebuilder:validation:Enum=v1;v2
 	// +optional
 	DataEngine DataEngineType `json:"dataEngine"`
@@ -306,6 +323,12 @@ type VolumeSpec struct {
 	// - disabled: Disable offline rebuilding for this volume, regardless of the global setting
 	// +optional
 	OfflineRebuilding VolumeOfflineRebuilding `json:"offlineRebuilding"`
+	// ReplicaRebuildingBandwidthLimit controls the maximum write bandwidth (in megabytes per second) allowed on the destination replica during the rebuilding process. Set this value to 0 to disable bandwidth limiting.
+	// +kubebuilder:validation:Minimum=0
+	// +optional
+	ReplicaRebuildingBandwidthLimit int64 `json:"replicaRebuildingBandwidthLimit"`
+	// +optional
+	FrontendOptions *FrontendOptions `json:"frontendOptions"`
 }
 
 // VolumeStatus defines the observed state of the Longhorn volume

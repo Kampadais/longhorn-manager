@@ -3653,6 +3653,7 @@ func (c *VolumeController) createEngine(v *longhorn.Volume, currentEngineName st
 				DesireState: longhorn.InstanceStateStopped,
 			},
 			Frontend:                  v.Spec.Frontend,
+			FrontendOptions:           v.Spec.FrontendOptions,
 			ReplicaAddressMap:         map[string]string{},
 			UpgradedReplicaAddressMap: map[string]string{},
 			RevisionCounterDisabled:   v.Spec.RevisionCounterDisabled,
@@ -3688,6 +3689,7 @@ func (c *VolumeController) createEngine(v *longhorn.Volume, currentEngineName st
 		engine.Spec.Active = true
 	}
 
+	logrus.Info("Creating new Engine with queues : ", engine.Spec.FrontendOptions.UblkSrvOptions.Queues)
 	return c.ds.CreateEngine(engine)
 }
 

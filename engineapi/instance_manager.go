@@ -360,6 +360,22 @@ func getBinaryAndArgsForEngineProcessCreation(e *longhorn.Engine,
 		"--frontend", frontend,
 	}
 
+	if e.Spec.Frontend == longhorn.VolumeFrontend("ublk") &&
+		e.Spec.FrontendOptions != nil &&
+		e.Spec.FrontendOptions.UblkSrvOptions != nil &&
+		e.Spec.FrontendOptions.UblkSrvOptions.Queues > 0 {
+		args = append(args, fmt.Sprintf("--frontend-queues=%d",
+			e.Spec.FrontendOptions.UblkSrvOptions.Queues))
+	}
+
+	if e.Spec.Frontend == longhorn.VolumeFrontend("ublk") &&
+		e.Spec.FrontendOptions != nil &&
+		e.Spec.FrontendOptions.UblkSrvOptions != nil &&
+		e.Spec.FrontendOptions.UblkSrvOptions.Queues > 0 {
+		args = append(args, fmt.Sprintf("--frontend-qd=%d",
+			e.Spec.FrontendOptions.UblkSrvOptions.QueueDepth))
+	}
+
 	if e.Spec.RevisionCounterDisabled {
 		args = append(args, "--disableRevCounter")
 	}

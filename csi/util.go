@@ -251,6 +251,34 @@ func getVolumeOptions(volumeID string, volOptions map[string]string) (*longhornc
 
 	vol.Frontend = volOptions["frontend"]
 
+	if strings.EqualFold(vol.Frontend, "ublk") {
+		opts := longhornclient.FrontendOptions{}
+
+		if frontendQueues := volOptions["frontendQueues"]; frontendQueues != "" {
+
+			queues, err := strconv.Atoi(frontendQueues)
+			if err != nil || queues <= 0 {
+				return nil, errors.Wrap(err, "invalid parameter frontendQueues")
+			}
+			opts.UblkSrvOptions.Queues = queues
+		} else {
+			opts.UblkSrvOptions.Queues = 6
+		}
+
+		if frontendQueueDepth := volOptions["frontendQueueDepth"]; frontendQueueDepth != "" {
+
+			queueDepth, err := strconv.Atoi(frontendQueueDepth)
+			if err != nil || queueDepth <= 0 {
+				return nil, errors.Wrap(err, "invalid parameter frontendQueueDepth")
+			}
+			opts.UblkSrvOptions.QueueDepth = queueDepth
+		} else {
+			opts.UblkSrvOptions.QueueDepth = 128
+		}
+
+		vol.FrontendOptions = &opts
+	}
+
 	return vol, nil
 }
 
