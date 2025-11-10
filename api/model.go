@@ -32,6 +32,8 @@ type Volume struct {
 	Name                        string                                 `json:"name"`
 	Size                        string                                 `json:"size"`
 	Frontend                    longhorn.VolumeFrontend                `json:"frontend"`
+	FrontendQueueDepth          int                                    `json:"frontendQueueDepth"`
+	FrontendQueues              int                                    `json:"frontendQueues"`
 	DisableFrontend             bool                                   `json:"disableFrontend"`
 	FromBackup                  string                                 `json:"fromBackup"`
 	RestoreVolumeRecurringJob   longhorn.RestoreVolumeRecurringJobType `json:"restoreVolumeRecurringJob"`
@@ -1606,6 +1608,8 @@ func toVolumeResource(v *longhorn.Volume, ves []*longhorn.Engine, vrs []*longhor
 		Name:                        v.Name,
 		Size:                        strconv.FormatInt(v.Spec.Size, 10),
 		Frontend:                    v.Spec.Frontend,
+		FrontendQueues:              v.Spec.FrontendQueues,
+		FrontendQueueDepth:          v.Spec.FrontendQueueDepth,
 		DisableFrontend:             v.Spec.DisableFrontend,
 		LastAttachedBy:              v.Spec.LastAttachedBy,
 		FromBackup:                  v.Spec.FromBackup,

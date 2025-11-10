@@ -250,33 +250,34 @@ func getVolumeOptions(volumeID string, volOptions map[string]string) (*longhornc
 	}
 
 	vol.Frontend = volOptions["frontend"]
+	logrus.Infof("LOOOOOOOOOOOOOOOOOOOOOOOOOOLReceived frontend %s,", vol.Frontend)
 
 	if strings.EqualFold(vol.Frontend, "ublk") {
-		opts := longhornclient.FrontendOptions{}
 
-		if frontendQueues := volOptions["frontendQueues"]; frontendQueues != "" {
-
-			queues, err := strconv.Atoi(frontendQueues)
-			if err != nil || queues <= 0 {
-				return nil, errors.Wrap(err, "invalid parameter frontendQueues")
-			}
-			opts.UblkSrvOptions.Queues = queues
-		} else {
-			opts.UblkSrvOptions.Queues = 6
+		logrus.Infof("Configuring ublk frontend options for volume %v", volumeID)
+		queues := volOptions["frontendQueues"]
+		logrus.Infof("LOOOOOOOOOOOOOOOOOOOOOOOOOOLReceived frontend ublk queues option as %s  %s for volume %v", queues, volOptions["frontendQueues"], volumeID)
+		if queues == "" {
+			queues = "1"
+		}
+		q, err := strconv.Atoi(queues)
+		if err != nil || strings.Contains(queues, "-") || strings.Contains(queues, ".") {
+			return nil, errors.Wrap(err, "invalid parameter frontendQueues")
 		}
 
-		if frontendQueueDepth := volOptions["frontendQueueDepth"]; frontendQueueDepth != "" {
-
-			queueDepth, err := strconv.Atoi(frontendQueueDepth)
-			if err != nil || queueDepth <= 0 {
-				return nil, errors.Wrap(err, "invalid parameter frontendQueueDepth")
-			}
-			opts.UblkSrvOptions.QueueDepth = queueDepth
-		} else {
-			opts.UblkSrvOptions.QueueDepth = 128
+		queueDepth := volOptions["frontendQueueDepth"]
+		if queueDepth == "" {
+			queueDepth = "32"
+		}
+		qd, err := strconv.Atoi(queueDepth)
+		if err != nil || qd <= 0 {
+			return nil, errors.Wrap(err, "invalid parameter frontendQueueDepth")
 		}
 
-		vol.FrontendOptions = &opts
+		vol.FrontendQueues = q
+		vol.FrontendQueueDepth = qd
+
+		logrus.Infof("Setting frontend ublk queues %s and QD %s for volume %v", vol.FrontendQueues, vol.FrontendQueueDepth, volumeID)
 	}
 
 	return vol, nil

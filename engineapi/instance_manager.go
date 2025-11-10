@@ -360,20 +360,23 @@ func getBinaryAndArgsForEngineProcessCreation(e *longhorn.Engine,
 		"--frontend", frontend,
 	}
 
-	if e.Spec.Frontend == longhorn.VolumeFrontend("ublk") &&
-		e.Spec.FrontendOptions != nil &&
-		e.Spec.FrontendOptions.UblkSrvOptions != nil &&
-		e.Spec.FrontendOptions.UblkSrvOptions.Queues > 0 {
-		args = append(args, fmt.Sprintf("--frontend-queues=%d",
-			e.Spec.FrontendOptions.UblkSrvOptions.Queues))
-	}
+	logrus.Infof("\n\n\n HEREEEEEEEEEEEEEEE getBinaryAndArgsForEngineProcessCreation Engine CLI API Version: %d", engineCLIAPIVersion)
 
-	if e.Spec.Frontend == longhorn.VolumeFrontend("ublk") &&
-		e.Spec.FrontendOptions != nil &&
-		e.Spec.FrontendOptions.UblkSrvOptions != nil &&
-		e.Spec.FrontendOptions.UblkSrvOptions.Queues > 0 {
-		args = append(args, fmt.Sprintf("--frontend-qd=%d",
-			e.Spec.FrontendOptions.UblkSrvOptions.QueueDepth))
+	if e.Spec.Frontend == "ublk" {
+		logrus.Infof("\n\n\n UUUUUUUUUUUUUUBLK detected")
+		if e.Spec.FrontendQueues <= 0 {
+			logrus.Infof("\n\n\n UUUUUUUUUUUUUUBLK but queues is %d , setting to 1", e.Spec.FrontendQueues)
+			e.Spec.FrontendQueues = 9
+		}
+
+		args = append(args, fmt.Sprintf("--frontend-queues=%d",
+			e.Spec.FrontendQueues))
+
+		if e.Spec.FrontendQueueDepth <= 0 {
+			logrus.Infof("\n\n\n UUUUUUUUUUUUUUBLK but queue depth is %d , setting to default 32", e.Spec.FrontendQueueDepth)
+			e.Spec.FrontendQueueDepth = 512
+		}
+		args = append(args, fmt.Sprintf("--frontend-qd=%d", e.Spec.FrontendQueueDepth))
 	}
 
 	if e.Spec.RevisionCounterDisabled {

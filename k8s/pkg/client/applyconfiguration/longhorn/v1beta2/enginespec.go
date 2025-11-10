@@ -37,6 +37,8 @@ type EngineSpecApplyConfiguration struct {
 	Active                           *bool                             `json:"active,omitempty"`
 	SnapshotMaxCount                 *int                              `json:"snapshotMaxCount,omitempty"`
 	SnapshotMaxSize                  *int64                            `json:"snapshotMaxSize,omitempty"`
+	FrontendQueueDepth               *int                              `json:"frontendQueueDepth,omitempty"`
+	FrontendQueues                   *int                              `json:"frontendQueues,omitempty"`
 }
 
 // EngineSpecApplyConfiguration constructs a declarative configuration of the EngineSpec type for use with
@@ -150,5 +152,21 @@ func (b *EngineSpecApplyConfiguration) WithSnapshotMaxCount(value int) *EngineSp
 // If called multiple times, the SnapshotMaxSize field is set to the value of the last call.
 func (b *EngineSpecApplyConfiguration) WithSnapshotMaxSize(value int64) *EngineSpecApplyConfiguration {
 	b.SnapshotMaxSize = &value
+	return b
+}
+
+// WithFrontendQueueDepth sets the FrontendQueueDepth field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the FrontendQueueDepth field is set to the value of the last call.
+func (b *EngineSpecApplyConfiguration) WithFrontendQueueDepth(value int) *EngineSpecApplyConfiguration {
+	b.FrontendQueueDepth = &value
+	return b
+}
+
+// WithFrontendQueues sets the FrontendQueues field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the FrontendQueues field is set to the value of the last call.
+func (b *EngineSpecApplyConfiguration) WithFrontendQueues(value int) *EngineSpecApplyConfiguration {
+	b.FrontendQueues = &value
 	return b
 }

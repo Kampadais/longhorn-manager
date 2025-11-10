@@ -174,6 +174,8 @@ func (m *VolumeManager) Create(name string, spec *longhorn.VolumeSpec, recurring
 			Migratable:                  spec.Migratable,
 			Encrypted:                   spec.Encrypted,
 			Frontend:                    spec.Frontend,
+			FrontendQueues:              spec.FrontendQueues,
+			FrontendQueueDepth:          spec.FrontendQueueDepth,
 			Image:                       "",
 			FromBackup:                  spec.FromBackup,
 			RestoreVolumeRecurringJob:   spec.RestoreVolumeRecurringJob,

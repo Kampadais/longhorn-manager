@@ -1771,6 +1771,10 @@ spec:
                 - ublk
                 - ""
                 type: string
+              frontendQueueDepth:
+                type: integer
+              frontendQueues:
+                type: integer
               image:
                 type: string
               logRequested:
@@ -4359,6 +4363,10 @@ spec:
                 - ublk
                 - ""
                 type: string
+              frontendQueueDepth:
+                type: integer
+              frontendQueues:
+                type: integer
               image:
                 type: string
               lastAttachedBy:
@@ -4401,6 +4409,14 @@ spec:
                 - enabled
                 - disabled
                 type: string
+              replicaRebuildingBandwidthLimit:
+                description: ReplicaRebuildingBandwidthLimit controls the maximum
+                  write bandwidth (in megabytes per second) allowed on the destination
+                  replica during the rebuilding process. Set this value to 0 to disable
+                  bandwidth limiting.
+                format: int64
+                minimum: 0
+                type: integer
               replicaSoftAntiAffinity:
                 description: Replica soft anti affinity of the volume. Set enabled
                   to allow replicas to be scheduled on the same node.
@@ -4508,6 +4524,10 @@ spec:
                 type: boolean
               frontendDisabled:
                 type: boolean
+              frontendQueueDepth:
+                type: integer
+              frontendQueues:
+                type: integer
               isStandby:
                 type: boolean
               kubernetesStatus:

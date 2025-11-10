@@ -46,6 +46,8 @@ type VolumeStatusApplyConfiguration struct {
 	LastDegradedAt         *string                              `json:"lastDegradedAt,omitempty"`
 	ShareEndpoint          *string                              `json:"shareEndpoint,omitempty"`
 	ShareState             *longhornv1beta2.ShareManagerState   `json:"shareState,omitempty"`
+	FrontendQueueDepth     *int                                 `json:"frontendQueueDepth,omitempty"`
+	FrontendQueues         *int                                 `json:"frontendQueues,omitempty"`
 }
 
 // VolumeStatusApplyConfiguration constructs a declarative configuration of the VolumeStatus type for use with
@@ -224,5 +226,21 @@ func (b *VolumeStatusApplyConfiguration) WithShareEndpoint(value string) *Volume
 // If called multiple times, the ShareState field is set to the value of the last call.
 func (b *VolumeStatusApplyConfiguration) WithShareState(value longhornv1beta2.ShareManagerState) *VolumeStatusApplyConfiguration {
 	b.ShareState = &value
+	return b
+}
+
+// WithFrontendQueueDepth sets the FrontendQueueDepth field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the FrontendQueueDepth field is set to the value of the last call.
+func (b *VolumeStatusApplyConfiguration) WithFrontendQueueDepth(value int) *VolumeStatusApplyConfiguration {
+	b.FrontendQueueDepth = &value
+	return b
+}
+
+// WithFrontendQueues sets the FrontendQueues field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the FrontendQueues field is set to the value of the last call.
+func (b *VolumeStatusApplyConfiguration) WithFrontendQueues(value int) *VolumeStatusApplyConfiguration {
+	b.FrontendQueues = &value
 	return b
 }

@@ -4,18 +4,6 @@ const (
 	VOLUME_TYPE = "volume"
 )
 
-type UblkSrvOptions struct {
-	// +optional
-	QueueDepth int `json:"queueDepth"`
-	// +optional
-	Queues int `json:"queues"`
-}
-
-type FrontendOptions struct {
-	// +optional
-	UblkSrvOptions *UblkSrvOptions `json:"ublkSrvOptions"`
-}
-
 type Volume struct {
 	Resource `yaml:"-"`
 
@@ -128,7 +116,10 @@ type Volume struct {
 	UnmapMarkSnapChainRemoved string `json:"unmapMarkSnapChainRemoved,omitempty" yaml:"unmap_mark_snap_chain_removed,omitempty"`
 
 	VolumeAttachment VolumeAttachment `json:"volumeAttachment,omitempty" yaml:"volume_attachment,omitempty"`
-	FrontendOptions  *FrontendOptions `json:"frontendOptions,omitempty" yaml:"frontend_options,omitempty"`
+
+	FrontendQueues int `json:"frontendQueues,omitempty" yaml:"frontend_queues,omitempty"`
+
+	FrontendQueueDepth int `json:"frontendQueueDepth,omitempty" yaml:"frontend_queue_depth,omitempty"`
 }
 
 type VolumeCollection struct {

@@ -178,6 +178,8 @@ func (s *Server) VolumeCreate(rw http.ResponseWriter, req *http.Request) error {
 		Migratable:                  volume.Migratable,
 		Encrypted:                   volume.Encrypted,
 		Frontend:                    volume.Frontend,
+		FrontendQueues:              volume.FrontendQueues,
+		FrontendQueueDepth:          volume.FrontendQueueDepth,
 		FromBackup:                  volume.FromBackup,
 		RestoreVolumeRecurringJob:   volume.RestoreVolumeRecurringJob,
 		DataSource:                  volume.DataSource,
