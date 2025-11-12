@@ -250,13 +250,11 @@ func getVolumeOptions(volumeID string, volOptions map[string]string) (*longhornc
 	}
 
 	vol.Frontend = volOptions["frontend"]
-	logrus.Infof("LOOOOOOOOOOOOOOOOOOOOOOOOOOLReceived frontend %s,", vol.Frontend)
 
 	if strings.EqualFold(vol.Frontend, "ublk") {
 
 		logrus.Infof("Configuring ublk frontend options for volume %v", volumeID)
 		queues := volOptions["frontendQueues"]
-		logrus.Infof("LOOOOOOOOOOOOOOOOOOOOOOOOOOLReceived frontend ublk queues option as %s  %s for volume %v", queues, volOptions["frontendQueues"], volumeID)
 		if queues == "" {
 			queues = "1"
 		}
@@ -278,6 +276,18 @@ func getVolumeOptions(volumeID string, volOptions map[string]string) (*longhornc
 		vol.FrontendQueueDepth = qd
 
 		logrus.Infof("Setting frontend ublk queues %s and QD %s for volume %v", vol.FrontendQueues, vol.FrontendQueueDepth, volumeID)
+	}
+
+	connections := volOptions["nrConnections"]
+
+	if connections != "" {
+		nrConns, err := strconv.Atoi(connections)
+		if err != nil || nrConns <= 0 {
+			return nil, errors.Wrap(err, "invalid parameter nrConnections")
+		}
+		vol.NrConnections = nrConns
+	} else {
+		vol.NrConnections = 6
 	}
 
 	return vol, nil

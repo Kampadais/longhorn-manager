@@ -316,6 +316,8 @@ type VolumeSpec struct {
 	// +kubebuilder:validation:Optional
 	// +optional
 	FrontendQueues int `json:"frontendQueues"`
+	// +optional
+	NrConnections int `json:"nrConnections"`
 }
 
 // VolumeStatus defines the observed state of the Longhorn volume
@@ -368,6 +370,8 @@ type VolumeStatus struct {
 	FrontendQueueDepth int `json:"frontendQueueDepth"`
 	// +optional
 	FrontendQueues int `json:"frontendQueues"`
+	// +optional
+	NrConnections int `json:"nrConnections"`
 }
 
 // +genclient

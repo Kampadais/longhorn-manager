@@ -62,6 +62,7 @@ type VolumeSpecApplyConfiguration struct {
 	ReplicaRebuildingBandwidthLimit *int64                                         `json:"replicaRebuildingBandwidthLimit,omitempty"`
 	FrontendQueueDepth              *int                                           `json:"frontendQueueDepth,omitempty"`
 	FrontendQueues                  *int                                           `json:"frontendQueues,omitempty"`
+	NrConnections                   *int                                           `json:"nrConnections,omitempty"`
 }
 
 // VolumeSpecApplyConfiguration constructs a declarative configuration of the VolumeSpec type for use with
@@ -367,5 +368,13 @@ func (b *VolumeSpecApplyConfiguration) WithFrontendQueueDepth(value int) *Volume
 // If called multiple times, the FrontendQueues field is set to the value of the last call.
 func (b *VolumeSpecApplyConfiguration) WithFrontendQueues(value int) *VolumeSpecApplyConfiguration {
 	b.FrontendQueues = &value
+	return b
+}
+
+// WithNrConnections sets the NrConnections field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the NrConnections field is set to the value of the last call.
+func (b *VolumeSpecApplyConfiguration) WithNrConnections(value int) *VolumeSpecApplyConfiguration {
+	b.NrConnections = &value
 	return b
 }

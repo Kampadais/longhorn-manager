@@ -176,6 +176,7 @@ func (m *VolumeManager) Create(name string, spec *longhorn.VolumeSpec, recurring
 			Frontend:                    spec.Frontend,
 			FrontendQueues:              spec.FrontendQueues,
 			FrontendQueueDepth:          spec.FrontendQueueDepth,
+			NrConnections:               spec.NrConnections,
 			Image:                       "",
 			FromBackup:                  spec.FromBackup,
 			RestoreVolumeRecurringJob:   spec.RestoreVolumeRecurringJob,

@@ -120,6 +120,8 @@ type Volume struct {
 	FrontendQueues int `json:"frontendQueues,omitempty" yaml:"frontend_queues,omitempty"`
 
 	FrontendQueueDepth int `json:"frontendQueueDepth,omitempty" yaml:"frontend_queue_depth,omitempty"`
+
+	NrConnections int `json:"nrConnections,omitempty" yaml:"number_of_connections,omitempty"`
 }
 
 type VolumeCollection struct {

@@ -39,6 +39,7 @@ type EngineSpecApplyConfiguration struct {
 	SnapshotMaxSize                  *int64                            `json:"snapshotMaxSize,omitempty"`
 	FrontendQueueDepth               *int                              `json:"frontendQueueDepth,omitempty"`
 	FrontendQueues                   *int                              `json:"frontendQueues,omitempty"`
+	NrConnections                    *int                              `json:"nrConnections,omitempty"`
 }
 
 // EngineSpecApplyConfiguration constructs a declarative configuration of the EngineSpec type for use with
@@ -168,5 +169,13 @@ func (b *EngineSpecApplyConfiguration) WithFrontendQueueDepth(value int) *Engine
 // If called multiple times, the FrontendQueues field is set to the value of the last call.
 func (b *EngineSpecApplyConfiguration) WithFrontendQueues(value int) *EngineSpecApplyConfiguration {
 	b.FrontendQueues = &value
+	return b
+}
+
+// WithNrConnections sets the NrConnections field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the NrConnections field is set to the value of the last call.
+func (b *EngineSpecApplyConfiguration) WithNrConnections(value int) *EngineSpecApplyConfiguration {
+	b.NrConnections = &value
 	return b
 }

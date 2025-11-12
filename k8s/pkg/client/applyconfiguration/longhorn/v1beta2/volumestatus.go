@@ -48,6 +48,7 @@ type VolumeStatusApplyConfiguration struct {
 	ShareState             *longhornv1beta2.ShareManagerState   `json:"shareState,omitempty"`
 	FrontendQueueDepth     *int                                 `json:"frontendQueueDepth,omitempty"`
 	FrontendQueues         *int                                 `json:"frontendQueues,omitempty"`
+	NrConnections          *int                                 `json:"nrConnections,omitempty"`
 }
 
 // VolumeStatusApplyConfiguration constructs a declarative configuration of the VolumeStatus type for use with
@@ -242,5 +243,13 @@ func (b *VolumeStatusApplyConfiguration) WithFrontendQueueDepth(value int) *Volu
 // If called multiple times, the FrontendQueues field is set to the value of the last call.
 func (b *VolumeStatusApplyConfiguration) WithFrontendQueues(value int) *VolumeStatusApplyConfiguration {
 	b.FrontendQueues = &value
+	return b
+}
+
+// WithNrConnections sets the NrConnections field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the NrConnections field is set to the value of the last call.
+func (b *VolumeStatusApplyConfiguration) WithNrConnections(value int) *VolumeStatusApplyConfiguration {
+	b.NrConnections = &value
 	return b
 }

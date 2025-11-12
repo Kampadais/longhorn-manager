@@ -1781,6 +1781,8 @@ spec:
                 type: boolean
               nodeID:
                 type: string
+              nrConnections:
+                type: integer
               replicaAddressMap:
                 additionalProperties:
                   type: string
@@ -4381,6 +4383,8 @@ spec:
                 items:
                   type: string
                 type: array
+              nrConnections:
+                type: integer
               numberOfReplicas:
                 type: integer
               offlineRebuilding:
@@ -4567,6 +4571,8 @@ spec:
                 type: string
               lastDegradedAt:
                 type: string
+              nrConnections:
+                type: integer
               ownerID:
                 type: string
               remountRequestedAt:

@@ -147,6 +147,8 @@ type EngineSpec struct {
 	FrontendQueueDepth int `json:"frontendQueueDepth"`
 	// +optional
 	FrontendQueues int `json:"frontendQueues"`
+	// +optional
+	NrConnections int `json:"nrConnections"`
 }
 
 // EngineStatus defines the observed state of the Longhorn engine

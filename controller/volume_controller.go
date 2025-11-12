@@ -3655,6 +3655,7 @@ func (c *VolumeController) createEngine(v *longhorn.Volume, currentEngineName st
 			Frontend:                  v.Spec.Frontend,
 			FrontendQueues:            v.Spec.FrontendQueues,
 			FrontendQueueDepth:        v.Spec.FrontendQueueDepth,
+			NrConnections:             v.Spec.NrConnections,
 			ReplicaAddressMap:         map[string]string{},
 			UpgradedReplicaAddressMap: map[string]string{},
 			RevisionCounterDisabled:   v.Spec.RevisionCounterDisabled,
@@ -3691,7 +3692,7 @@ func (c *VolumeController) createEngine(v *longhorn.Volume, currentEngineName st
 	}
 
 	if engine.Spec.Frontend == longhorn.VolumeFrontendUblk {
-		logrus.Infof("Volume %v is using ublk frontend with %d queues and %d QD", v.Name, engine.Spec.FrontendQueues, engine.Spec.FrontendQueueDepth)
+		logrus.Infof("Volume %v is using ublk frontend with %d queues and %d QD with %d c-r Connections", v.Name, engine.Spec.FrontendQueues, engine.Spec.FrontendQueueDepth, engine.Spec.NrConnections)
 
 	}
 	return c.ds.CreateEngine(engine)
